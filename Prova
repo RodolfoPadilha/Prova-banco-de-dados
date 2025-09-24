@@ -1,0 +1,88 @@
+create table cliente (
+    id_cliente integer,
+    nome varchar(100),
+    cpf varchar(11),
+    endereco varchar(255),
+    primary key (id_cliente)
+)
+
+create table conta (
+    id_conta integer,
+    id_cliente integer,
+    tipo varchar(50),
+    saldo decimal(15,2),
+    primary key (id_conta),
+    foreign key (id_cliente) references cliente(id_cliente)
+)
+
+create table agencia (
+    id_agencia integer,
+    id_cliente integer,
+    nome varchar(100),
+    endereco varchar(255),
+    numero varchar(4),
+    primary key (id_agencia),
+    foreign key (id_cliente) references cliente(id_cliente)
+)
+
+create table cartao (
+    id_cartao integer,
+    id_conta integer,
+    numero varchar(16),
+    validade date,
+    primary key (id_cartao),
+    foreign key (id_conta) references conta(id_conta)
+)
+
+create table gerente (
+    id_gerente integer,
+    id_cliente integer,
+    nome varchar(100),
+    agencia varchar(100),
+    primary key (id_gerente),
+    foreign key (id_cliente) references cliente(id_cliente)
+)
+
+create table endereco (
+    id_endereco integer,
+    id_cliente integer,
+    rua varchar(255),
+    cidade varchar(100),
+    cep varchar(8),
+    primary key (id_endereco),
+    foreign key (id_cliente) references cliente(id_cliente)
+)
+
+create table transacao (
+    id_transacao integer,
+    id_conta integer,
+    valor decimal(15,2),
+    data_transacao timestamp,
+    tipo varchar(50),
+    primary key (id_transacao),
+    foreign key (id_conta) references conta(id_conta)
+)
+
+create table emprestimo (
+    id_emprestimo integer,
+    valor decimal(15,2),
+    data_inicio date,
+    primary key (id_emprestimo)
+)
+
+create table cliente_emprestimo (
+    id_cliente integer,
+    id_emprestimo integer,
+    primary key (id_cliente, id_emprestimo),
+    foreign key (id_cliente) references cliente(id_cliente),
+    foreign key (id_emprestimo) references emprestimo(id_emprestimo)
+)
+
+create table pagamento (
+    id_pagamento integer,
+    id_emprestimo integer,
+    valor decimal(15,2),
+    data_pagamento date,
+    primary key (id_pagamento),
+    foreign key (id_emprestimo) references emprestimo(id_emprestimo)
+)
